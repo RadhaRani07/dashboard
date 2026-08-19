@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>eSIM Sales Dashboard</title>
+
+  <!-- Flatpickr CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+
+  <!-- App CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===================== APP SHELL ===================== -->
+  <div id="app-shell" class="app-shell">
+
+    <!-- SIDEBAR -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-top">
+        <div class="sidebar-brand">
+          <svg width="32" height="32" viewBox="0 0 48 48" fill="none">
+            <rect width="48" height="48" rx="12" fill="url(#sg)"/>
+            <path d="M14 32V20l10-8 10 8v12H28v-8h-8v8z" fill="#0d1117"/>
+            <defs><linearGradient id="sg" x1="0" y1="0" x2="48" y2="48"><stop stop-color="#00d4aa"/><stop offset="1" stop-color="#58a6ff"/></linearGradient></defs>
+          </svg>
+          <span class="sidebar-title">eSIM Sales</span>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="#section-overview" class="nav-link active" data-section="section-overview">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+            Overview
+          </a>
+          <a href="#section-charts" class="nav-link" data-section="section-charts">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            Charts
+          </a>
+          <a href="#section-leaderboard" class="nav-link" data-section="section-leaderboard">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15l-2 5h4l-2-5z"/><circle cx="12" cy="8" r="5"/><path d="M6.5 3.5L5 2"/><path d="M17.5 3.5L19 2"/></svg>
+            Leaderboard
+          </a>
+        </nav>
+      </div>
+
+    </aside>
+
+    <!-- SIDEBAR BACKDROP (mobile) -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+      <!-- MOBILE HEADER -->
+      <header class="mobile-header">
+        <button id="hamburger-btn" class="hamburger-btn" aria-label="Toggle sidebar">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <span class="mobile-app-name">eSIM Sales</span>
+      </header>
+
+      <!-- TOPBAR -->
+      <div class="topbar">
+        <div class="topbar-left">
+          <h1 class="topbar-title">Sales Overview</h1>
+          <span id="status-badge" class="status-badge preview">
+            <span class="status-dot"></span>
+            <span id="status-text">Preview</span>
+          </span>
+        </div>
+        <div class="topbar-right">
+          <input type="text" id="date-picker" class="date-input" placeholder="Select date" aria-label="Select date">
+          <button id="latest-btn" class="latest-btn">Latest</button>
+        </div>
+      </div>
+
+      <!-- STATUS BANNER -->
+      <div id="status-banner" class="status-banner hidden" role="alert" aria-live="polite">
+        <span id="banner-message"></span>
+        <button id="banner-dismiss" class="banner-dismiss" aria-label="Dismiss">&times;</button>
+      </div>
+
+      <!-- SECTION: OVERVIEW (KPI CARDS) -->
+      <section id="section-overview">
+        <div class="kpi-grid">
+          <div class="kpi-card" id="kpi-revenue">
+            <div class="kpi-label">Today's Revenue</div>
+            <div class="kpi-value" id="kpi-revenue-value">RM 0.00</div>
+            <div class="kpi-sub" id="kpi-revenue-sub">Selected date</div>
+          </div>
+          <div class="kpi-card" id="kpi-orders">
+            <div class="kpi-label">Today's Orders</div>
+            <div class="kpi-value" id="kpi-orders-value">0</div>
+            <div class="kpi-sub" id="kpi-orders-sub">Selected date</div>
+          </div>
+          <div class="kpi-card" id="kpi-mtd">
+            <div class="kpi-label">MTD Revenue</div>
+            <div class="kpi-value" id="kpi-mtd-value">RM 0.00</div>
+            <div class="kpi-sub" id="kpi-mtd-sub">Month to date</div>
+          </div>
+          <div class="kpi-card" id="kpi-top">
+            <div class="kpi-label">Top Performer</div>
+            <div class="kpi-value kpi-value-name" id="kpi-top-value">—</div>
+            <div class="kpi-sub" id="kpi-top-sub">Highest MTD revenue</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION: CHARTS -->
+      <section id="section-charts">
+        <div class="charts-grid">
+          <div class="chart-card chart-trend">
+            <div class="chart-header">
+              <h2 class="chart-title">14-Day Revenue Trend</h2>
+            </div>
+            <div class="chart-body">
+              <canvas id="trend-chart"></canvas>
+            </div>
+            <div id="trend-empty" class="chart-empty hidden">No orders found for this period</div>
+          </div>
+
+          <div class="chart-card chart-dest">
+            <div class="chart-header">
+              <h2 class="chart-title">Top eSIM Destinations</h2>
+            </div>
+            <div class="chart-body chart-body-doughnut">
+              <canvas id="dest-chart"></canvas>
+            </div>
+            <div id="dest-legend" class="dest-legend"></div>
+            <div id="dest-empty" class="chart-empty hidden">No orders found for this period</div>
+          </div>
+        </div>
+
+        <div class="chart-card chart-monthly">
+          <div class="chart-header">
+            <h2 class="chart-title">6-Month Performance</h2>
+          </div>
+          <div class="chart-body chart-body-bar">
+            <canvas id="monthly-chart"></canvas>
+          </div>
+          <div id="monthly-empty" class="chart-empty hidden">No orders found for this period</div>
+        </div>
+      </section>
+
+      <!-- SECTION: LEADERBOARD -->
+      <section id="section-leaderboard">
+        <div class="leaderboard-card">
+          <div class="chart-header">
+            <h2 class="chart-title">Sales Leaderboard</h2>
+            <span id="leaderboard-period" class="leaderboard-period"></span>
+          </div>
+          <div class="leaderboard-table-wrap">
+            <table class="leaderboard-table">
+              <thead>
+                <tr>
+                  <th class="th-rank">Rank</th>
+                  <th class="th-name">Name</th>
+                  <th class="th-orders">Orders</th>
+                  <th class="th-revenue">Revenue</th>
+                  <th class="th-share">Share</th>
+                </tr>
+              </thead>
+              <tbody id="leaderboard-body"></tbody>
+            </table>
+          </div>
+          <div id="leaderboard-empty" class="chart-empty hidden">No orders found for this period</div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- CDN Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+  <!-- App Scripts (order matters) -->
+  <script src="supabase-config.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>
